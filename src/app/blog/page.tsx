@@ -1,5 +1,8 @@
 export default function Blog() {
     return(
-        <h1>Blog</h1>
+        <div>
+            <h1>Blog testing 2</h1>
+        <p>coba testing pull</p>
+        </div>
     )
 }
