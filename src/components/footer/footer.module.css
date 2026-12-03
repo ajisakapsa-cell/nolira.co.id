@@ -1,0 +1,32 @@
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-top: 1px solid #eeeeee;
+    width: 100%;
+    max-width: 1200px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pages{
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.copy{
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@media screen and (max-width:768px){
+    .footer{
+        flex-direction: column-reverse;
+        gap: 16px;
+    }
+}

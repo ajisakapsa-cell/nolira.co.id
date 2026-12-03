@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import style from "./navigation.module.css";
+import Link from "next/link";
 
 export default function Navigation() {
     const [isOpen, setIsOpen] = useState(false);
@@ -21,11 +22,11 @@ export default function Navigation() {
             />
 
             <ul className={`${style.pages} ${isOpen ? style.active : ""}`}>
-                <li onClick={closeMenu}>Beranda</li>
+                <li> <Link href="/" onClick={closeMenu}>Beranda</Link></li>
                 <li onClick={closeMenu}>Menu 2</li>
                 <li onClick={closeMenu}>Menu 3</li>
                 <li onClick={closeMenu}>Menu 4</li>
-                <li onClick={closeMenu}>Blog</li>
+                <li><Link href="/blog" onClick={closeMenu}>Blog</Link></li>
             </ul>
 
             <button

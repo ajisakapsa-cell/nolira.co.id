@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
+import NextTopLoader from "nextjs-toploader";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -22,8 +24,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={poppins.className}>
       <body className="font-sans">
+        <NextTopLoader
+                    color="#dddddd"
+                    height={2}
+                    showSpinner={false}
+                    shadow={false}
+                />
         <Header />
         <main>{children}</main>
+        <Footer/>
       </body>
     </html>
   );
