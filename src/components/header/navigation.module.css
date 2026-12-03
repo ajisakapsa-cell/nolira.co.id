@@ -1,0 +1,103 @@
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    background-color: #ffffff;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    border-radius: 5px;
+}
+
+.brand p {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pages {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 400; /* sebelumnya 14px, tidak valid */
+}
+
+.pages li {
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+}
+
+.menu {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end; /* ganti ke flex-start kalau mau rata kiri */
+    justify-content: center;
+    gap: 6px;
+    width: 1.5rem; /* lebar tetap, jadi persentase span punya acuan */
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.menu span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: #000000;
+    transition: width 0.3s ease;
+}
+
+.menuActive span:first-child {
+    width: 50%;
+}
+
+.menuActive span:last-child {
+    width: 75%;
+}
+
+@media screen and (max-width: 768px) {
+    .menu {
+        display: flex;
+    }
+
+    .overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+    }
+
+    .overlayActive {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .pages {
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        height: 100dvh;
+        background-color: #ffffff;
+        gap: 16px;
+        padding: 32px;
+        transition: left 0.3s ease;
+        z-index: 2; /* di atas overlay */
+    }
+
+    .active {
+        left: 0;
+    }
+}
