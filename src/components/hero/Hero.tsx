@@ -34,7 +34,7 @@ export default function Hero() {
                 <h1>Tujuan Akhir Dari Aktifitas Harianmu</h1>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sed lacus ornare, ultrices purus a, volutpat nisi. Suspendisse orci magna, porttitor vitae id</p>
                 <div className={style.cta}>
-                    <input type="text" />
+                    <input type="text" placeholder="No Telp Anda"/>
                     <button>Kirim</button>
                 </div>
             </div>

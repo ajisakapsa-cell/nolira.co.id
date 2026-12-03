@@ -1,13 +1,26 @@
 .nav {
+    position: relative;
+    isolation: isolate;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
     width: 100%;
     max-width: 1200px;
-    background-color: #ffffff;
-    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
     border-radius: 5px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
 }
 
 .brand p {
@@ -53,7 +66,7 @@
     display: block;
     width: 100%;
     height: 1.5px;
-    background-color: #000000;
+    background-color: #ffffff;
     transition: width 0.3s ease;
 }
 
@@ -66,6 +79,11 @@
 }
 
 @media screen and (max-width: 768px) {
+
+    .pages{
+        color: #000000;
+    }
+    
     .menu {
         display: flex;
     }

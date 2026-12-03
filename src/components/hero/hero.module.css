@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 40rem 2rem 4rem 2rem; /* desktop */
+    padding: 40rem 2rem 6rem 2rem; /* desktop */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -64,12 +64,14 @@
     border-radius: 5px;
     display: flex;
     gap: 8px;
+    margin-top: 16px;
 }
 
 .cta input{
     width: 100%;
     border: 1px solid #eeeeee;
     border-radius: 5;
+    padding: 8px 16px;
 }
 
 .cta button{
@@ -95,18 +97,20 @@
 /* Tablet: 769px - 1024px */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
     .hero {
-        padding: 32rem 2rem 4rem 2rem;
+        padding: 32rem 2rem 5rem 2rem;
     }
 }
 
 /* HP: 768px ke bawah */
 @media screen and (max-width: 768px) {
     .hero {
-        padding: 24rem 1rem 2rem 1rem;
+        padding: 24rem 1rem 3rem 1rem;
     }
 
     .content{
         text-align: center;
+        justify-content: center;
+        align-items: center;
     }
 
 }
