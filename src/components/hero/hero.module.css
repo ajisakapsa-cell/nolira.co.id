@@ -1,0 +1,112 @@
+.hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 40rem 2rem 4rem 2rem; /* desktop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.slider {
+    position: absolute;
+    inset: 0; /* menutupi seluruh section, termasuk area padding */
+    overflow: hidden;
+}
+
+.track {
+    position: absolute;
+    top: 0;
+    bottom: 0; /* tinggi = tinggi section */
+    left: 0;
+    width: 400%; /* 4 slide */
+    display: flex;
+    animation: slide 15s ease-in-out infinite;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 25%; /* 100% / 4 */
+}
+
+.image {
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.content {
+    position: relative; /* di atas slider dan overlay */
+    z-index: 1;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.content h1, .content p{
+    max-width: 500px;
+}
+
+.cta{
+    width: 100%;
+    max-width: 500px;
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 5px;
+    display: flex;
+    gap: 8px;
+}
+
+.cta input{
+    width: 100%;
+    border: 1px solid #eeeeee;
+    border-radius: 5;
+}
+
+.cta button{
+    padding: 12px 24px;
+    border-radius: 5px;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+@keyframes slide {
+    0%, 28%   { transform: translateX(0); }
+    33%, 61%  { transform: translateX(-25%); }
+    66%, 94%  { transform: translateX(-50%); }
+    100%      { transform: translateX(-75%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        animation: none;
+    }
+}
+
+/* Tablet: 769px - 1024px */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .hero {
+        padding: 32rem 2rem 4rem 2rem;
+    }
+}
+
+/* HP: 768px ke bawah */
+@media screen and (max-width: 768px) {
+    .hero {
+        padding: 24rem 1rem 2rem 1rem;
+    }
+
+    .content{
+        text-align: center;
+    }
+
+}
