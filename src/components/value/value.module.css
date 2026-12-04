@@ -57,7 +57,20 @@
     flex-direction: column;
     gap: 8px;
     padding-top: 20px;
-    border-top: 1px solid #e5e5e5;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Garis abu-abu: "tergambar" lewat variabel --line dari GSAP */
+.item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #e5e5e5;
+    transform: scaleX(var(--line, 1));
+    transform-origin: left;
 }
 
 /* Garis aksen: pendek, memanjang saat hover */
@@ -70,10 +83,20 @@
     height: 2px;
     background: #000000;
     transition: width 0.3s ease;
+    z-index: 1;
 }
 
 .item:hover::before {
     width: 100%;
+}
+
+/* Saat satu poin di-hover, yang lain meredup dan yang aktif sedikit naik */
+.point:hover .item:not(:hover) {
+    opacity: 0.45;
+}
+
+.item:hover {
+    transform: translateY(-4px);
 }
 
 .number {

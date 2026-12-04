@@ -15,21 +15,6 @@
     overflow: hidden;
 }
 
-.track {
-    position: absolute;
-    top: 0;
-    bottom: 0; /* tinggi = tinggi section */
-    left: 0;
-    width: 400%; /* 4 slide */
-    display: flex;
-    animation: slide 15s ease-in-out infinite;
-}
-
-.slide {
-    position: relative;
-    flex: 0 0 25%; /* 100% / 4 */
-}
-
 .image {
     object-fit: cover;
 }
@@ -84,17 +69,82 @@
     width: 50%;
 }
 
-@keyframes slide {
-    0%, 28%   { transform: translateX(0); }
-    33%, 61%  { transform: translateX(-25%); }
-    66%, 94%  { transform: translateX(-50%); }
-    100%      { transform: translateX(-75%); }
+.slider {
+    position: absolute;
+    inset: -20% 0 0 0; /* lebih tinggi dari section supaya parallax tidak membuka celah */
+    overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .track {
-        animation: none;
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.slide:first-child {
+    opacity: 1;
+    z-index: 1;
+}
+
+.image {
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.15) 55%,
+        rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+/* Elemen disembunyikan dulu sampai GSAP menganimasikannya (menghindari kedip) */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
     }
+}
+
+.indicators {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.indicator {
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Bonus: interaksi kecil pada CTA */
+.cta button {
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta button:hover {
+    background-color: #222222;
+    transform: translateY(-1px);
+}
+
+.cta input:focus {
+    outline: 2px solid #000000;
+    outline-offset: 1px;
 }
 
 /* Tablet: 769px - 1024px */

@@ -1,6 +1,7 @@
 import style from "./value.module.css";
 import Image from "next/image";
 import Hangat from "../../assets/images/value.png";
+import ValueAnimation from "./ValueAnimation";
 
 const points = [
     {
@@ -24,12 +25,12 @@ const points = [
 export default function Value() {
     return (
         <section className={style.section}>
-            <div>
-                <div className={style.heading}>
+            <ValueAnimation>
+                <div className={style.heading} data-heading>
                     <h2>Tempat Terbaik Untuk Kembali</h2>
                     <p>Di tengah kesibukan dan panjangnya aktivitas sehari-hari, setiap orang membutuhkan tempat untuk berhenti sejenak.</p>
                 </div>
-                <div className={style.image}>
+                <div className={style.image} data-image>
                     <Image
                         src={Hangat}
                         alt="Kehangatan keluarga di perumahan Nolira"
@@ -37,9 +38,9 @@ export default function Value() {
                         height={1080}
                     />
                 </div>
-                <ul className={style.point}>
+                <ul className={style.point} data-points>
                     {points.map((item, i) => (
-                        <li key={item.title} className={style.item}>
+                        <li key={item.title} className={style.item} data-item>
                             <span className={style.number}>
                                 {String(i + 1).padStart(2, "0")}
                             </span>
@@ -48,7 +49,7 @@ export default function Value() {
                         </li>
                     ))}
                 </ul>
-            </div>
+            </ValueAnimation>
         </section>
     );
 }
