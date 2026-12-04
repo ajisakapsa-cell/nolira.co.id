@@ -1,14 +1,17 @@
 .footer{
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     padding: 1rem;
     border-top: 1px solid #eeeeee;
+}
+
+.footer > div{
     width: 100%;
     max-width: 1200px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .pages{
@@ -25,7 +28,7 @@
 }
 
 @media screen and (max-width:768px){
-    .footer{
+    .footer > div{
         flex-direction: column-reverse;
         gap: 16px;
     }

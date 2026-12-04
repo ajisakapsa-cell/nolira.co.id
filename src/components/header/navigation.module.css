@@ -11,6 +11,7 @@
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: #ffffff;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
 
 .nav::before {
@@ -21,6 +22,20 @@
     border-radius: inherit;
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(12px);
+    transition: background 0.3s ease;
+}
+
+.navScrolled {
+    color: #000000;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.navScrolled::before {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.navScrolled .menu span {
+    background-color: #111111;
 }
 
 .brand p {

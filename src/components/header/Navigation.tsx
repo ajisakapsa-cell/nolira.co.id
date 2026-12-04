@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import style from "./navigation.module.css";
 import Link from "next/link";
 
 export default function Navigation() {
     const [isOpen, setIsOpen] = useState(false);
-
+    const [scrolled, setScrolled] = useState(false);
     const closeMenu = () => setIsOpen(false);
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     return (
-        <nav className={style.nav}>
+        <nav className={`${style.nav} ${scrolled ? style.navScrolled : ""}`}>
             <div className={style.brand}>
                 <p>Nolira.id</p>
             </div>

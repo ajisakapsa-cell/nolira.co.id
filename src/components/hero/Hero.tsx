@@ -32,10 +32,10 @@ export default function Hero() {
 
             <div className={style.content}>
                 <h1>Tujuan Akhir Dari Aktifitas Harianmu</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sed lacus ornare, ultrices purus a, volutpat nisi. Suspendisse orci magna, porttitor vitae id</p>
+                <p>Tempat untuk kembali, melepas penat, dan menemukan kehangatan setelah panjangnya hari.</p>
                 <div className={style.cta}>
-                    <input type="text" placeholder="No Telp Anda"/>
-                    <button>Kirim</button>
+                    <input type="text" placeholder="Nomor WhatsApp kamu"/>
+                    <button>Mulai Rasakan</button>
                 </div>
             </div>
         </section>
