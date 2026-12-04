@@ -28,7 +28,7 @@ export default function Value() {
             <ValueAnimation>
                 <div className={style.heading} data-heading>
                     <h2>Tempat Terbaik Untuk Kembali</h2>
-                    <p>Di tengah kesibukan dan panjangnya aktivitas sehari-hari, setiap orang membutuhkan tempat untuk berhenti sejenak.</p>
+                    <p>Setelah menjalani berbagai aktivitas, rumah menjadi tempat untuk menikmati kehidupan dengan cara yang lebih baik.</p>
                 </div>
                 <div className={style.image} data-image>
                     <Image
