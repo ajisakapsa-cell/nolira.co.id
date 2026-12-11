@@ -38,12 +38,12 @@
 }
 
 .content h1, .content p{
-    max-width: 500px;
+    max-width: 600px;
 }
 
 .cta{
     width: 100%;
-    max-width: 500px;
+    max-width: 600px;
     background-color: #ffffff;
     padding: 8px;
     border-radius: 5px;
@@ -66,7 +66,7 @@
     border-radius: 5px;
     background-color: #000000;
     color: #ffffff;
-    width: 50%;
+    width: 60%;
 }
 
 .slider {

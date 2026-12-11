@@ -6,19 +6,19 @@ import ValueAnimation from "./ValueAnimation";
 const points = [
     {
         title: "Kehangatan",
-        text: "Ruang untuk berbagi cerita dan menikmati kebersamaan bersama.",
+        text: "Tempat untuk berbagi cerita, menciptakan kenangan, dan menikmati kebersamaan.",
     },
     {
         title: "Ketenangan",
-        text: "Suasana yang nyaman untuk beristirahat dan melepas penat.",
+        text: "Tempat untuk melepas penat, menenangkan pikiran, dan menikmati waktu sendiri.",
     },
     {
         title: "Kenyamanan",
-        text: "Hunian yang mendukung aktivitas dan kebutuhan sehari-hari.",
+        text: "Setiap tempat dirancang untuk mendukung kebutuhan dan aktivitas keluargamu",
     },
     {
         title: "Keseimbangan",
-        text: "Lingkungan untuk menikmati hidup dan menjaga waktu berkualitas.",
+        text: "Tempat untuk Menemukan keseimbangan antara kesibukan, kebersamaan, dan diri sendiri.",
     },
 ];
 
@@ -27,8 +27,8 @@ export default function Value() {
         <section className={style.section}>
             <ValueAnimation>
                 <div className={style.heading} data-heading>
-                    <h2>Tempat Terbaik Untuk Kembali</h2>
-                    <p>Setelah menjalani berbagai aktivitas, rumah menjadi tempat untuk menikmati kehidupan dengan cara yang lebih baik.</p>
+                    <h2>Bukan Sekadar Tempat Tinggal</h2>
+                    <p>Nolira menghadirkan tempat tinggal untuk menjadi bagian dari setiap perjalanan kehidupanmu.</p>
                 </div>
                 <div className={style.image} data-image>
                     <Image

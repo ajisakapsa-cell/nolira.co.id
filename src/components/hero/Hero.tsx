@@ -30,10 +30,10 @@ export default function Hero() {
 
             <div className={style.content} data-content>
                 <h1 className={style.reveal} data-in>
-                    Tujuan Akhir Dari Aktivitas Harianmu
+                    Satu Tempat untuk Setiap Momen
                 </h1>
                 <p className={style.reveal} data-in>
-                    Tempat untuk kembali, melepas penat, dan menemukan kehangatan setelah panjangnya hari.
+                    Setelah menjalani berbagai aktivitas, rumah menjadi tempat untuk menikmati kehidupan dengan cara yang lebih baik.
                 </p>
                 <div className={`${style.cta} ${style.reveal}`} data-in>
                     <input
