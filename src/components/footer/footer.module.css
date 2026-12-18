@@ -1,35 +1,264 @@
-.footer{
+.footer {
+    /* Atur jarak di sini */
+    --pad-top: 3rem; /* jarak atas footer */
+    --pad-bottom: 1.5rem; /* jarak bawah footer */
+    --gap-marquee: 1.5rem; /* marquee ke garis */
+    --gap-intro: 1.75rem; /* jarak atas dan bawah baris logo + CTA */
+    --gap-columns-top: 2rem; /* garis ke kolom tautan */
+    --gap-columns-bottom: 2.5rem; /* kolom tautan ke copyright */
+
+    --ink: #111111;
+    --muted: #6b6f76;
+    --rule: #e6e6e6;
+
+    font-family: var(--font-work-sans), sans-serif;
+    width: 100%;
+    background-color: #ffffff;
+    color: var(--ink);
+    padding: var(--pad-top) 2rem var(--pad-bottom) 2rem;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    border-top: 1px solid #eeeeee;
+    overflow: hidden;
 }
 
-.footer > div{
+.inner {
     width: 100%;
     max-width: 1200px;
+}
+
+/* ===== Marquee ===== */
+.marquee {
+    overflow: hidden;
+    padding-bottom: var(--gap-marquee);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+    display: flex;
+    width: max-content;
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    white-space: nowrap;
+    font-family: var(--font-faculty-glyphic), serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+}
+
+.star {
+    flex-shrink: 0;
+    font-size: 0.45em;
+    color: var(--muted);
+}
+
+/* ===== Logo, deskripsi, CTA ===== */
+.intro {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 2rem;
+    padding: var(--gap-intro) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
 
-.pages{
-    font-size: 14px;
-    font-weight: 500;
+.about {
     display: flex;
-    gap: 24px;
-    list-style: none;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
 }
 
-.copy{
-    font-size: 14px;
+.about p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.brand {
+    display: inline-flex;
+    width: fit-content;
+}
+
+.logo {
+    height: 28px;
+    width: auto;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 5px;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 15px;
     font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-@media screen and (max-width:768px){
-    .footer > div{
-        flex-direction: column-reverse;
-        gap: 16px;
+.cta:hover {
+    background-color: #222222;
+    transform: translateY(-1px);
+}
+
+.cta:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+}
+
+/* ===== Kolom tautan ===== */
+.columns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    padding: var(--gap-columns-top) 0 var(--gap-columns-bottom) 0;
+}
+
+.col h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.col a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.col a:hover {
+    color: var(--ink);
+}
+
+/* ===== Bar bawah ===== */
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.copyStar {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.socials {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+}
+
+.socials li + li::before {
+    content: "/";
+    margin: 0 12px;
+    color: var(--muted);
+}
+
+.socials a {
+    display: inline-flex;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.socials a:hover {
+    color: var(--ink);
+}
+
+/* Disembunyikan dulu sampai GSAP menganimasikannya (menghindari kedip) */
+@media (prefers-reduced-motion: no-preference) {
+    .col {
+        opacity: 0;
+    }
+}
+
+/* Tablet: 769px - 1024px */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .footer {
+        --pad-top: 2.75rem;
+    }
+
+    .columns {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem 1.5rem;
+    }
+}
+
+/* HP: 768px ke bawah */
+@media screen and (max-width: 768px) {
+    .footer {
+        --pad-top: 2.5rem;
+        --pad-bottom: 1.25rem;
+        --gap-marquee: 1.25rem;
+        --gap-intro: 1.5rem;
+        --gap-columns-top: 1.75rem;
+        --gap-columns-bottom: 2rem;
+
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+    }
+
+    .about {
+        max-width: none;
+    }
+
+    .cta {
+        width: 100%;
+    }
+
+    .columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 1.5rem;
+    }
+
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
     }
 }

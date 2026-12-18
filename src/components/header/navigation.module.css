@@ -1,6 +1,7 @@
 .nav {
     position: relative;
     isolation: isolate;
+    font-family: var(--font-work-sans), sans-serif;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -38,24 +39,50 @@
     background-color: #111111;
 }
 
-.brand p {
-    font-size: 18px;
-    font-weight: 600;
+/* ===== Logo ===== */
+.brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 28px; /* atur tinggi logo di sini */
 }
 
+.logo {
+    height: 100%;
+    width: auto;
+    transition: opacity 0.3s ease;
+}
+
+/* logo hitam ditumpuk di atas logo putih, default tersembunyi */
+.logoDark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+}
+
+.navScrolled .logoLight {
+    opacity: 0;
+}
+
+.navScrolled .logoDark {
+    opacity: 1;
+}
+
+/* ===== Menu ===== */
 .pages {
     display: flex;
     gap: 24px;
     list-style: none;
     font-size: 14px;
-    font-weight: 400; /* sebelumnya 14px, tidak valid */
+    font-weight: 400;
 }
 
 .pages li {
     cursor: pointer;
 }
 
-.pages a{
+.pages a {
     text-decoration: none;
     color: inherit;
 }
@@ -93,12 +120,13 @@
     width: 75%;
 }
 
+/* ===== Mobile ===== */
 @media screen and (max-width: 768px) {
 
-    .pages{
+    .pages {
         color: #000000;
     }
-    
+
     .menu {
         display: flex;
     }

@@ -2,49 +2,49 @@ import Image from "next/image";
 import style from "./types.module.css";
 import TypesAnimation from "./TypesAnimation";
 
-import type1 from "@/assets/images/type1.png";
-import type2 from "@/assets/images/type2.png";
-import type3 from "@/assets/images/type3.png";
+import type1 from "@/assets/images/type-a.jpg";
+import type2 from "@/assets/images/type-b.jpg";
+import type3 from "@/assets/images/type-c.jpg";
 
 // Data contoh, ganti dengan data asli
 const types = [
     {
         id: "a",
-        name: "Tipe A",
-        tagline: "Untuk memulai cerita",
-        text: "Hunian ringkas yang nyaman untuk pasangan muda atau keluarga kecil.",
+        name: "Lorem ipsum",
+        tagline: "Lorem ipsum dolor sit amet",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         image: type1,
         specs: [
-            { label: "Kamar Tidur", value: 2 },
-            { label: "Kamar Mandi", value: 1 },
-            { label: "Luas Bangunan", value: 36, suffix: " m²" },
-            { label: "Luas Tanah", value: 72, suffix: " m²" },
+            { label: "Lorem ipsum", value: 2 },
+            { label: "Dolor sit amet", value: 1 },
+            { label: "Consectetur", value: 36, suffix: " m²" },
+            { label: "Adipiscing elit", value: 72, suffix: " m²" },
         ],
     },
     {
         id: "b",
-        name: "Tipe B",
-        tagline: "Untuk keluarga yang bertumbuh",
-        text: "Ruang lebih lega untuk berkumpul, bermain, dan menyiapkan masa depan bersama.",
+        name: "Lorem ipsum",
+        tagline: "Consectetur adipiscing elit",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         image: type2,
         specs: [
-            { label: "Kamar Tidur", value: 3 },
-            { label: "Kamar Mandi", value: 2 },
-            { label: "Luas Bangunan", value: 45, suffix: " m²" },
-            { label: "Luas Tanah", value: 84, suffix: " m²" },
+            { label: "Lorem ipsum", value: 3 },
+            { label: "Dolor sit amet", value: 2 },
+            { label: "Consectetur", value: 45, suffix: " m²" },
+            { label: "Adipiscing elit", value: 84, suffix: " m²" },
         ],
     },
     {
         id: "c",
-        name: "Tipe C",
-        tagline: "Untuk ruang yang lebih luas",
-        text: "Pilihan terluas untuk keluarga besar yang menginginkan kenyamanan tanpa batas.",
+        name: "Lorem ipsum",
+        tagline: "Sed do eiusmod tempor",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         image: type3,
         specs: [
-            { label: "Kamar Tidur", value: 4 },
-            { label: "Kamar Mandi", value: 3 },
-            { label: "Luas Bangunan", value: 60, suffix: " m²" },
-            { label: "Luas Tanah", value: 105, suffix: " m²" },
+            { label: "Lorem ipsum", value: 4 },
+            { label: "Dolor sit amet", value: 3 },
+            { label: "Consectetur", value: 60, suffix: " m²" },
+            { label: "Adipiscing elit", value: 105, suffix: " m²" },
         ],
     },
 ];
@@ -54,9 +54,9 @@ export default function Types() {
         <section className={style.section} id="tipe-rumah">
             <TypesAnimation>
                 <div className={style.heading} data-heading>
-                    <h2>Setiap Keluarga Punya Cerita Berbeda</h2>
+                    <h2>Lorem ipsum dolor sit amet</h2>
                     <p>
-                        Oleh karena itu Nolira menghadirkan pilihan tempat tinggal yang dapat mengikuti sesuai kebutuhanmu.
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     </p>
                 </div>
 
@@ -98,7 +98,7 @@ export default function Types() {
                                     </dl>
 
                                     <button type="button" className={style.button} data-button>
-                                        Lihat {item.name}
+                                        Lorem ipsum
                                     </button>
                                 </div>
                             </article>

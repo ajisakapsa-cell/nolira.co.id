@@ -1,24 +1,24 @@
 import style from "./value.module.css";
 import Image from "next/image";
-import Hangat from "../../assets/images/value.png";
+import Hangat from "../../assets/images/gate.png";
 import ValueAnimation from "./ValueAnimation";
 
 const points = [
     {
-        title: "Kehangatan",
-        text: "Tempat untuk berbagi cerita, menciptakan kenangan, dan menikmati kebersamaan.",
+        title: "Lorem ipsum",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     },
     {
-        title: "Ketenangan",
-        text: "Tempat untuk melepas penat, menenangkan pikiran, dan menikmati waktu sendiri.",
+        title: "Dolor sit amet",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     },
     {
-        title: "Kenyamanan",
-        text: "Setiap tempat dirancang untuk mendukung kebutuhan dan aktivitas keluargamu",
+        title: "Consectetur adipiscing",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     },
     {
-        title: "Keseimbangan",
-        text: "Tempat untuk Menemukan keseimbangan antara kesibukan, kebersamaan, dan diri sendiri.",
+        title: "Sed do eiusmod",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     },
 ];
 
@@ -27,8 +27,8 @@ export default function Value() {
         <section className={style.section}>
             <ValueAnimation>
                 <div className={style.heading} data-heading>
-                    <h2>Bukan Sekadar Tempat Tinggal</h2>
-                    <p>Nolira menghadirkan tempat tinggal untuk menjadi bagian dari setiap perjalanan kehidupanmu.</p>
+                    <h2>Lorem ipsum dolor sit amet</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
                 <div className={style.image} data-image>
                     <Image

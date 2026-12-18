@@ -2,25 +2,39 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-  font-family: Poppins;
+}
+
+:root {
+  --primary: #535736;
+  --secondary: #2b1312;
+  --accent: #c6682a;
+  --accent-two: #d3d8e2;
+}
+
+
+body {
+  font-family: var(--font-figtree), sans-serif;
 }
 
 
 h1{
-  font-size: 48px;
-  font-weight: 700;
+  font-size: 56px;
+  font-family: var(--font-faculty-glyphic), sans-serif;
+  font-weight: 400;
   line-height: 1.5;
 }
 
 h2{
-  font-size: 32px;
-  font-weight: 600;
+  font-size: 40px;
+  font-family: var(--font-faculty-glyphic), sans-serif;
+  font-weight: 400;
   line-height: 1.5;
 }
 
 h3{
   font-size: 20px;
-  font-weight: 500;
+  font-family: var(--font-faculty-glyphic), sans-serif;
+  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -32,15 +46,21 @@ button{
   padding: 1rem 2rem;
   border-radius: 5px;
   border: none;
+  font-family: var(--font-work-sans), sans-serif;
+  background-color: var(--primary);
+}
+
+input {
+  font-family: var(--font-work-sans), sans-serif;
 }
 
 @media screen and (min-width: 769px) and (max-width: 1024px){
   h1{
-    font-size: 40px;
+    font-size: 48px;
   }
 
   h2{
-    font-size: 28px;
+    font-size: 32px;
   }
 
   h3{
@@ -50,11 +70,11 @@ button{
 
 @media screen and (max-width: 768px){
   h1{
-    font-size: 32px;
+    font-size: 40px;
   }
 
    h2{
-    font-size: 24px;
+    font-size: 28px;
   }
 
   h3{

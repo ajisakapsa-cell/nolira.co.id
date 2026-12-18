@@ -2,9 +2,9 @@ import Image from "next/image";
 import style from "./hero.module.css";
 import HeroAnimation from "./HeroAnimation";
 
-import type1 from "@/assets/images/type1.png";
-import type2 from "@/assets/images/type2.png";
-import type3 from "@/assets/images/type3.png";
+import type1 from "@/assets/images/type-a.jpg";
+import type2 from "@/assets/images/type-b.jpg";
+import type3 from "@/assets/images/type-c.jpg";
 
 const slides = [type1, type2, type3];
 
@@ -30,10 +30,10 @@ export default function Hero() {
 
             <div className={style.content} data-content>
                 <h1 className={style.reveal} data-in>
-                    Satu Tempat untuk Setiap Momen
+                    Lorem ipsum dolor sit amet
                 </h1>
                 <p className={style.reveal} data-in>
-                    Setelah menjalani berbagai aktivitas, rumah menjadi tempat untuk menikmati kehidupan dengan cara yang lebih baik.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                 </p>
                 <div className={`${style.cta} ${style.reveal}`} data-in>
                     <input
@@ -42,9 +42,9 @@ export default function Hero() {
                         autoComplete="tel"
                         name="whatsapp"
                         aria-label="Nomor WhatsApp"
-                        placeholder="Nomor WhatsApp kamu"
+                        placeholder="Lorem ipsum"
                     />
-                    <button type="button">Mulai Rasakan</button>
+                    <button type="button">Lorem ipsum</button>
                 </div>
                 <div className={`${style.indicators} ${style.reveal}`} data-in aria-hidden="true">
                     {slides.map((_, i) => (

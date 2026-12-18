@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import style from "./navigation.module.css";
 import Link from "next/link";
+import Image from "next/image";
+import logoPutih from "@/assets/images/PRIMARY LOGO PUTIH.png";
+import logoHitam from "@/assets/images/PRIMARY LOGO HITAM.png";
 
 export default function Navigation() {
     const [isOpen, setIsOpen] = useState(false);
@@ -17,9 +20,22 @@ export default function Navigation() {
 
     return (
         <nav className={`${style.nav} ${scrolled ? style.navScrolled : ""}`}>
-            <div className={style.brand}>
-                <p>Nolira.id</p>
-            </div>
+             <Link href="/" className={style.brand} onClick={closeMenu} aria-label="Nolira.id">
+                <Image
+                    src={logoPutih}
+                    alt="Logo Nolira.id"
+                    className={`${style.logo} ${style.logoLight}`}
+                    priority
+                />
+                <Image
+                    src={logoHitam}
+                    alt=""
+                    aria-hidden="true"
+                    className={`${style.logo} ${style.logoDark}`}
+                    priority
+                />
+            </Link>
+
 
             {/* Overlay: klik untuk menutup */}
             <div
@@ -28,11 +44,11 @@ export default function Navigation() {
             />
 
             <ul className={`${style.pages} ${isOpen ? style.active : ""}`}>
-                <li> <Link href="/" onClick={closeMenu}>Beranda</Link></li>
-                <li onClick={closeMenu}>Menu 2</li>
-                <li onClick={closeMenu}>Menu 3</li>
-                <li onClick={closeMenu}>Menu 4</li>
-                <li><Link href="/blog" onClick={closeMenu}>Blog</Link></li>
+                <li> <Link href="/" onClick={closeMenu}>Lorem ipsum</Link></li>
+                <li onClick={closeMenu}>Dolor sit amet</li>
+                <li onClick={closeMenu}>Consectetur adipiscing</li>
+                <li onClick={closeMenu}>Sed do eiusmod</li>
+                <li><Link href="/blog" onClick={closeMenu}>Tempor incididunt</Link></li>
             </ul>
 
             <button

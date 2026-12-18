@@ -2,11 +2,11 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 40rem 2rem 6rem 2rem; /* desktop */
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 40rem 2rem 5rem 2rem;
 }
 
 .slider {
@@ -17,6 +17,7 @@
 
 .image {
     object-fit: cover;
+    aspect-ratio: 16/9;
 }
 
 .overlay {
@@ -64,20 +65,19 @@
 .cta button{
     padding: 12px 24px;
     border-radius: 5px;
-    background-color: #000000;
     color: #ffffff;
     width: 60%;
 }
 
 .slider {
     position: absolute;
-    inset: -20% 0 0 0; /* lebih tinggi dari section supaya parallax tidak membuka celah */
+    inset: -8% 0 0 0; /* sebelumnya -20%, cukup untuk parallax */
     overflow: hidden;
 }
 
 .slide {
     position: absolute;
-    inset: 0;
+    inset: 0; /* sebelumnya 0 -10%, ini penyebab gambar terlalu dekat */
     opacity: 0;
 }
 
@@ -88,6 +88,7 @@
 
 .image {
     object-fit: cover;
+    object-position: center 70%; /* tampilkan lebih banyak bagian bawah (carport, pohon) */
 }
 
 .overlay {
@@ -150,14 +151,14 @@
 /* Tablet: 769px - 1024px */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
     .hero {
-        padding: 32rem 2rem 5rem 2rem;
+        padding: 24rem 2rem 5rem 2rem;
     }
 }
 
 /* HP: 768px ke bawah */
 @media screen and (max-width: 768px) {
     .hero {
-        padding: 24rem 1rem 3rem 1rem;
+        padding: 12rem 1rem 3rem 1rem;
     }
 
     .content{

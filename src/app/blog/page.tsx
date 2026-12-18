@@ -1,8 +1,8 @@
 export default function Blog() {
     return(
         <div>
-            <h1>Blog testing 2</h1>
-        <p>coba testing pull</p>
+            <h1>Lorem ipsum dolor sit amet</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
         </div>
     )
 }
