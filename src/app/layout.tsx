@@ -48,9 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             showSpinner={false}
             shadow={false}
           />
-          <Header />
           <main>{children}</main>
-          <Footer />
         </SmoothScroll>
       </body>
     </html>

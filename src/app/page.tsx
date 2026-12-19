@@ -1,15 +1,12 @@
-import Hero from "@/components/hero/Hero";
-import Value from "@/components/value/Value";
-import Types from "@/components/types/Types";
-import Usp from "@/components/usp/Usp";
+import type { Metadata } from "next";
+import ComingSoon from "@/components/comingsoon/ComingSoon";
 
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Value />
-      <Types />
-      <Usp/>
-    </>
-  );
+export const metadata: Metadata = {
+  title: "Segera Hadir | Nolira",
+  description: "Website Nolira sedang disiapkan.",
+  robots: { index: false, follow: false },
+};
+
+export default function Page() {
+  return <ComingSoon />;
 }
