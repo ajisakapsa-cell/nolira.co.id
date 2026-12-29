@@ -1,0 +1,45 @@
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.left,
+.right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%; /* sedikit lebih agar tidak ada celah di tengah */
+    background: #2b1312;
+}
+
+.left { left: 0; }
+.right { right: 0; }
+
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.logo {
+    width: min(240px, 60vw);
+    height: auto;
+    clip-path: inset(0 100% 0 0);
+}
+
+.bar {
+    width: 160px;
+    height: 2px;
+    background: #d3d8e2;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo { clip-path: none; }
+}

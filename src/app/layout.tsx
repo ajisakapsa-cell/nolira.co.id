@@ -6,6 +6,7 @@ import Footer from "@/components/footer/Footer";
 import NextTopLoader from "nextjs-toploader";
 import SmoothScroll from "@/components/smooth-scroll/SmoothScroll";
 import FloatingWhatsApp from "@/components/whatsapp/FloatingWhatsApp";
+import Loader from "@/components/loader/Loader";
 
 const facultyGlyphic = Faculty_Glyphic({
   variable: "--font-faculty-glyphic",
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${facultyGlyphic.variable} ${figtree.variable} ${workSans.variable}`}
     >
       <body>
+        <Loader />
         <SmoothScroll>
           <NextTopLoader
             color="#dddddd"
