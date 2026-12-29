@@ -1,8 +1,8 @@
 import Image from "next/image";
 import style from "./usp.module.css";
-import foto1 from "@/assets/images/type-a.jpg";
-import foto2 from "@/assets/images/type-b.jpg";
-import foto3 from "@/assets/images/gate.png";
+import foto1 from "@/assets/images/Flexible Living.jpeg";
+import foto2 from "@/assets/images/Managed Living.jpeg";
+import foto3 from "@/assets/images/Organized Living.jpeg";
 import UspAnimation from "./UspAnimation";
 
 const items = [
