@@ -22,7 +22,7 @@
     text-align: center;
 }
 
-.heading h2 { color: #000000; }
+.heading h2 { color: #000; }
 .heading p { max-width: 600px; color: #5f5f66; }
 
 .image {
@@ -30,14 +30,10 @@
     width: 100%;
     aspect-ratio: 16 / 8;
     overflow: hidden;
-}
-
-.image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     border-radius: 20px;
 }
+
+.image img { object-fit: cover; }
 
 .caption {
     position: absolute;
@@ -71,10 +67,10 @@
     padding: 24px 20px;
     border: 0;
     border-radius: 16px;
-    background: rgb(255 255 255 / 0.4);
+    background: #fff;
+    color: #2b1312;
     font: inherit;
     text-align: left;
-    color: #2b1312;
     cursor: pointer;
     transition: background 0.4s ease, color 0.4s ease, transform 0.4s ease;
 }
@@ -89,6 +85,7 @@
 .title { font-size: 20px; font-weight: 600; }
 .text { font-size: 14px; opacity: 0.8; }
 
+/* Bar ini hanya hiasan; durasinya samakan dengan DURATION di ValuePoints */
 .progress {
     position: absolute;
     top: 0;
@@ -99,12 +96,6 @@
     transform-origin: left;
     animation: fill 4s linear forwards;
 }
-
-/* Berhenti saat kursor di area poin atau saat fokus keyboard */
-@media (hover: hover) {
-    .point:hover .progress { animation-play-state: paused; }
-}
-.point:has(:focus-visible) .progress { animation-play-state: paused; }
 
 @keyframes fill {
     from { transform: scaleX(0); }
