@@ -8,21 +8,21 @@ import UspAnimation from "./UspAnimation";
 const items = [
     {
         title: "Flexible Living",
-        head: "Ruang yang mengikuti kebutuhan keluarga",
+        head: "Ruang yang Menyesuaikan Kebutuhan",
         image: foto1,
-        desc: "Dengan pilihan ruang yang lebih fleksibel, setiap hunian dirancang untuk mengikuti kebutuhan keluarga, baik untuk beristirahat, bekerja, maupun aktivitas lainnya.",
+        desc: "Setiap hunian memiliki ruang tambahan yang dapat dimanfaatkan sesuai kebutuhan, mulai dari kamar ART, gudang, ruang kerja, hingga ruang multifungsi.",
     },
     {
         title: "Managed Living",
-        head: "Kawasan yang tetap kami kelola",
+        head: "Pengelolaan Kawasan oleh Perusahaan",
         image: foto2,
-        desc: "Berbeda dari pengelolaan kawasan yang dialihkan kepada warga setelah seluruh unit terjual, Nolira tetap mempertahankan pengelolaan kawasan di bawah tanggung jawab perusahaan.",
+        desc: "BNolira mempertahankan pengelolaan kawasan di bawah tanggung jawab perusahaan, termasuk setelah seluruh unit terjual.",
     },
     {
-        title: "Well-Organized Living",
-        head: "Lingkungan rapi sejak direncanakan",
+        title: "Organized Living",
+        head: "Lingkungan yang Tertata dengan Baik",
         image: foto3,
-        desc: "Mulai dari jaringan kabel bawah tanah hingga penempatan fasilitas pendukung, setiap elemen kawasan direncanakan untuk menciptakan lingkungan yang lebih rapi dan terorganisasi.",
+        desc: "Jaringan kabel bawah tanah, penempatan utilitas yang tersembunyi, hingga area fasilitas yang tertata direncanakan untuk menjaga kerapian lingkungan.",
     },
 ];
 
@@ -33,7 +33,7 @@ export default function Usp() {
                 <div className={style.head} data-headwrap>
                     <h2 className={style.title} data-head>Lebih dari Sekadar Tempat Tinggal</h2>
                     <p className={style.desc} data-head>
-                        Kenyamanan tempat tinggal tidak hanya ditentukan oleh bangunan, tetapi juga oleh bagaimana ruang dan lingkungan di sekitarnya dirancang serta dikelola.
+                        Kenyamanan hidup tidak hanya hadir dari dalam rumah, tetapi juga dari lingkungan yang tertata dan pengelolaan kawasan yang terjaga.
                     </p>
                 </div>
 

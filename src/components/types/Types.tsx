@@ -19,23 +19,23 @@ const types: HouseType[] = [
         id: "a",
         name: "Type A",
         tagline: "Lebih Banyak Ruang untuk Berbagai Kebutuhan",
-        text: "Ruang lebih luas untuk mendukung berbagai kebutuhan keluarga.",
+        text: "Ruang yang lebih luas dengan empat kamar tidur untuk mengakomodasi kebutuhan setiap anggota keluarga.",
         image: type1,
         specs: specs(4, 190, 150),
     },
     {
         id: "b",
         name: "Type B",
-        tagline: "Ruang yang Tumbuh Bersama Keluarga",
-        text: "Tata ruang yang mendukung keseharian dan kebersamaan keluarga.",
+        tagline: "Ruang Nyaman untuk Keseharian Keluarga",
+        text: "Hunian dengan tata ruang yang mendukung kebutuhan keluarga, mulai dari beristirahat hingga menikmati waktu bersama.",
         image: type2,
         specs: specs(3, 78, 106),
     },
     {
         id: "c",
         name: "Type C",
-        tagline: "Awal yang Nyaman untuk Kehidupan Baru",
-        text: "Hunian nyaman untuk memulai perjalanan kehidupan bersama keluarga.",
+        tagline: "Kenyamanan dalam Ruang yang Efisien",
+        text: "Pilihan hunian dengan ruang yang tertata untuk menemani aktivitas dan keseharian keluarga.",
         image: type3,
         specs: specs(3, 60, 81),
     },
@@ -47,7 +47,7 @@ export default function Types() {
             <TypesAnimation>
                 <div className={style.heading} data-heading>
                     <h2>Ruang untuk Setiap Cerita</h2>
-                    <p>Setiap keluarga memiliki kebutuhan yang berbeda, karena itu Nolira menyediakan pilihan hunian untuk mendukung berbagai perjalanan kehidupan.</p>
+                    <p>Setiap keluarga memiliki kebutuhan yang berbeda. Nolira menghadirkan pilihan hunian dengan ruang dan karakteristik yang dirancang untuk mendukung kehidupan keluarga.</p>
                 </div>
                 <TypesShowcase types={types} />
             </TypesAnimation>
