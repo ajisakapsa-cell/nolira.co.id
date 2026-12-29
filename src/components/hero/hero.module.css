@@ -12,8 +12,8 @@
   position: absolute;
   inset: 0 0 7rem;
   z-index: -1;
-  background: #535736;
   border-radius: 0 0 24px 24px;
+  background: #535736 url("/pattern-nolira.svg") center bottom / 100% 100% no-repeat;
 }
 
 /* ===== Teks ===== */
