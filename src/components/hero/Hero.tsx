@@ -39,7 +39,8 @@ function Icon({ tint, line }: { tint: string; line: string }) {
 
 export default function Hero() {
   return (
-    <HeroAnimation className={styles.hero}>
+    <div id="hero">
+      <HeroAnimation className={styles.hero}>
       <div className={styles.copy}>
         <h1 data-in className={styles.title}>Thoughtful Living</h1>
         <p data-in className={styles.lead}>
@@ -92,5 +93,6 @@ export default function Hero() {
         </ul>
       </div>
     </HeroAnimation>
+    </div>
   );
 }
