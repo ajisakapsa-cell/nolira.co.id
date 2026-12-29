@@ -46,8 +46,8 @@
     color: #fff;
 }
 
-.row:nth-child(2) .card { background: #2b1312; }
-.row:nth-child(3) .card { background: #d3d8e2; color: #2b1312; }
+.row:nth-child(2) .card { background: #c6682a; }
+.row:nth-child(3) .card { background: #2b1312; color: #ffffff; }
 
 .tab {
     flex: none;
