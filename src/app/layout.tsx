@@ -5,6 +5,7 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import NextTopLoader from "nextjs-toploader";
 import SmoothScroll from "@/components/smooth-scroll/SmoothScroll";
+import FloatingWhatsApp from "@/components/whatsapp/FloatingWhatsApp";
 
 const facultyGlyphic = Faculty_Glyphic({
   variable: "--font-faculty-glyphic",
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             showSpinner={false}
             shadow={false}
           />
+          <Header/>
           <main>{children}</main>
+          <Footer/>
+          <FloatingWhatsApp />
         </SmoothScroll>
       </body>
     </html>

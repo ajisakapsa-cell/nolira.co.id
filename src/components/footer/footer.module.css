@@ -4,8 +4,6 @@
     --pad-bottom: 1.5rem; /* jarak bawah footer */
     --gap-marquee: 1.5rem; /* marquee ke garis */
     --gap-intro: 1.75rem; /* jarak atas dan bawah baris logo + CTA */
-    --gap-columns-top: 2rem; /* garis ke kolom tautan */
-    --gap-columns-bottom: 2.5rem; /* kolom tautan ke copyright */
 
     --ink: #111111;
     --muted: #6b6f76;
@@ -103,7 +101,7 @@
     justify-content: center;
     padding: 14px 24px;
     border-radius: 5px;
-    background-color: #000000;
+    background-color: var(--accent);
     color: #ffffff;
     font-size: 15px;
     font-weight: 500;
@@ -113,49 +111,13 @@
 }
 
 .cta:hover {
-    background-color: #222222;
+    background-color: var(--accent);
     transform: translateY(-1px);
 }
 
 .cta:focus-visible {
-    outline: 2px solid #000000;
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
-}
-
-/* ===== Kolom tautan ===== */
-.columns {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.5rem;
-    padding: var(--gap-columns-top) 0 var(--gap-columns-bottom) 0;
-}
-
-.col h3 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-}
-
-.col ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 15px;
-}
-
-.col a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.col a:hover {
-    color: var(--ink);
 }
 
 /* ===== Bar bawah ===== */
@@ -164,6 +126,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    padding-top: 2rem;
 }
 
 .copy {
@@ -204,22 +167,10 @@
     color: var(--ink);
 }
 
-/* Disembunyikan dulu sampai GSAP menganimasikannya (menghindari kedip) */
-@media (prefers-reduced-motion: no-preference) {
-    .col {
-        opacity: 0;
-    }
-}
-
 /* Tablet: 769px - 1024px */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
     .footer {
         --pad-top: 2.75rem;
-    }
-
-    .columns {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem 1.5rem;
     }
 }
 
@@ -230,8 +181,6 @@
         --pad-bottom: 1.25rem;
         --gap-marquee: 1.25rem;
         --gap-intro: 1.5rem;
-        --gap-columns-top: 1.75rem;
-        --gap-columns-bottom: 2rem;
 
         padding-left: 1rem;
         padding-right: 1rem;
@@ -239,26 +188,28 @@
 
     .intro {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
         gap: 1.25rem;
+        text-align: center;
     }
 
     .about {
+        align-items: center;
         max-width: none;
     }
 
     .cta {
-        width: 100%;
-    }
-
-    .columns {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem 1.5rem;
+        width: min(100%, 340px);
     }
 
     .bottom {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 1rem;
+        text-align: center;
+    }
+
+    .copy {
+        justify-content: center;
     }
 }

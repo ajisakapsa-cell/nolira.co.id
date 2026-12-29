@@ -44,11 +44,10 @@ export default function Navigation() {
             />
 
             <ul className={`${style.pages} ${isOpen ? style.active : ""}`}>
-                <li> <Link href="/" onClick={closeMenu}>Lorem ipsum</Link></li>
-                <li onClick={closeMenu}>Dolor sit amet</li>
-                <li onClick={closeMenu}>Consectetur adipiscing</li>
-                <li onClick={closeMenu}>Sed do eiusmod</li>
-                <li><Link href="/blog" onClick={closeMenu}>Tempor incididunt</Link></li>
+                <li><Link href="/#home" onClick={closeMenu}>Home</Link></li>
+                <li><Link href="/#about" onClick={closeMenu}>About</Link></li>
+                <li><Link href="/#tipe-rumah" onClick={closeMenu}>Type</Link></li>
+                <li><Link href="/#lokasi" onClick={closeMenu}>Location</Link></li>
             </ul>
 
             <button

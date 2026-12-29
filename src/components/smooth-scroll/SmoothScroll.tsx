@@ -9,7 +9,7 @@ export default function SmoothScroll({
     children: React.ReactNode;
 }) {
     return (
-        <ReactLenis root options={{ lerp: 0.07 }}>
+        <ReactLenis root options={{ lerp: 0.07, anchors: true }}>
             {children}
         </ReactLenis>
     );

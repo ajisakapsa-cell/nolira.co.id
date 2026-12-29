@@ -1,0 +1,131 @@
+.faq {
+  padding: 2.5rem 1rem 1rem;
+  background: #ffffff;
+}
+
+.panel {
+  background: #2b1312;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 4rem 2rem 5rem;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  max-width: 14ch;
+  color: #ffffff;
+}
+
+.item {
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.heading {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  background: transparent;
+  border-radius: 0;
+  color: #ffffff;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.question:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.icon {
+  position: relative;
+  flex: 0 0 18px;
+  height: 18px;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.open .icon::after {
+  transform: rotate(0deg);
+}
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
+}
+
+.open .answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.clip {
+  overflow: hidden;
+}
+
+.clip p {
+  max-width: 62ch;
+  padding: 0 2.5rem 1.5rem 0;
+  color: var(--accent-two);
+}
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 3rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .question {
+    font-size: 1rem;
+    padding: 1.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .icon::before,
+  .icon::after {
+    transition: none;
+  }
+}

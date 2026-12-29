@@ -1,126 +1,175 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+type Props = { children: ReactNode; className?: string };
 
-const PERIOD = 6; // detik tiap gambar tampil
-const FADE = 1.6; // durasi transisi
-const DRIFT = 6; // jarak geser (persen), jangan lebih dari 8
-const DIRECTION = 1; // 1 = bergerak ke kiri (masuk dari kanan), -1 = sebaliknya
+export default function HeroAnimation({ children, className }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  const lenis = useLenis();
 
-export default function HeroAnimation({
-    className,
-    children,
-}: {
-    className?: string;
-    children: React.ReactNode;
-}) {
-    const root = useRef<HTMLElement>(null);
+  // Animasi masuk dan kartu melayang
+  useEffect(() => {
+    const mm = gsap.matchMedia(ref);
 
-    useGSAP(
-        () => {
-            const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { duration: 0.8, ease: "power3.out" } })
+        .from("[data-in]", { y: 32, autoAlpha: 0, stagger: 0.12 })
+        .from("[data-photo]", { y: 60, autoAlpha: 0 }, "-=0.5")
+        .from("[data-card]", { scale: 0.8, autoAlpha: 0, stagger: 0.15 }, "-=0.4");
+    });
 
-            // Dilewati bagi pengguna yang mengaktifkan "reduce motion"
-            mm.add("(prefers-reduced-motion: no-preference)", () => {
-                const slides = gsap.utils.toArray<HTMLElement>("[data-slide]");
-                const bars = gsap.utils.toArray<HTMLElement>("[data-bar]");
-                let current = 0;
+    mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray<HTMLElement>("[data-card]").forEach((card, i) => {
+        gsap.to(card, { y: -10, duration: 2 + i * 0.3, ease: "sine.inOut", repeat: -1, yoyo: true });
+      });
+    });
 
-                // Garis indikator terisi selama PERIOD
-                const progress = (i: number) => {
-                    gsap.killTweensOf(bars);
-                    gsap.set(bars, { scaleX: 0 });
-                    gsap.to(bars[i], { scaleX: 1, duration: PERIOD, ease: "none" });
-                };
+    return () => mm.revert();
+  }, []);
 
-                const next = () => {
-                    const from = slides[current];
-                    current = (current + 1) % slides.length;
-                    const to = slides[current];
+  // Satu kali scroll = satu gambar, halaman tetap diam
+  useEffect(() => {
+    const hero = ref.current;
+    if (!hero || !lenis) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-                    gsap.set(from, { zIndex: 1 });
-                    gsap.set(to, { zIndex: 2 });
+    const slides = Array.from(hero.querySelectorAll<HTMLElement>("[data-slide]"));
+    const infos = Array.from(hero.querySelectorAll<HTMLElement>("[data-info]"));
 
-                    // Gambar baru memudar masuk sambil bergeser pelan
-                    gsap.fromTo(
-                        to,
-                        { opacity: 0, xPercent: DRIFT * DIRECTION },
-                        {
-                            opacity: 1,
-                            xPercent: 0,
-                            duration: FADE,
-                            ease: "power2.out",
-                        }
-                    );
+    gsap.set(slides, { x: 0, xPercent: (i: number) => i * 100 });
 
-                    // Gambar lama tetap penuh di bawah, lalu bergeser ke arah berlawanan
-                    gsap.to(from, {
-                        xPercent: -DRIFT * DIRECTION,
-                        duration: FADE,
-                        ease: "power2.inOut",
-                        onComplete: () => {
-                            gsap.set(from, { opacity: 0, xPercent: 0 });
-                        },
-                    });
+    let index = 0;
+    let busyUntil = 0;
+    let lastWheel = 0;
+    let lastDelta = 0;
+    let touchY = 0;
+    let swiped = false;
 
-                    progress(current);
-                };
+    const endY = () => hero.offsetTop + hero.offsetHeight;
 
-                // Mulai, lalu ganti gambar setiap PERIOD detik
-                progress(0);
-                gsap.to({}, { duration: PERIOD, repeat: -1, onRepeat: next });
+    // Apakah scroll ini harus ditahan oleh hero?
+    const captures = (dir: number) => {
+      const y = window.scrollY;
+      if (dir > 0) return y < endY() - 2;
+      return y <= endY() + 2 && (index > 0 || y > 0);
+    };
 
-                // Animasi masuk saat halaman dibuka
-                gsap.fromTo(
-                    "[data-in]",
-                    { y: 40, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1,
-                        ease: "power3.out",
-                        stagger: 0.15,
-                        delay: 0.2,
-                    }
-                );
+    const scrollTo = (top: number) =>
+      lenis.scrollTo(top, { duration: 1, lock: true, force: true });
 
-                // Parallax: gambar bergerak lebih lambat dari scroll
-                gsap.to("[data-parallax]", {
-                    yPercent: 15,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: root.current,
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: true,
-                    },
-                });
+    const goTo = (next: number) => {
+      index = next;
 
-                // Teks naik dan memudar saat hero ditinggalkan
-                gsap.to("[data-content]", {
-                    y: -60,
-                    opacity: 0,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: root.current,
-                        start: "top top",
-                        end: "60% top",
-                        scrub: true,
-                    },
-                });
-            });
-        },
-        { scope: root }
-    );
+      slides.forEach((slide, i) => {
+        gsap.to(slide, {
+          xPercent: (i - index) * 100,
+          duration: 1,
+          ease: "power3.inOut",
+          overwrite: true,
+        });
+      });
 
-    return (
-        <section ref={root} className={className}>
-            {children}
-        </section>
-    );
+      // Isi kartu atas ikut berganti
+      infos.forEach((info, i) => {
+        gsap.to(info, {
+          autoAlpha: i === index ? 1 : 0,
+          y: i === index ? 0 : 12,
+          duration: 0.5,
+          delay: i === index ? 0.4 : 0,
+          overwrite: true,
+        });
+      });
+    };
+
+    const step = (dir: number) => {
+      busyUntil = performance.now() + 1100;
+
+      if (dir > 0) {
+        if (index < slides.length - 1) {
+          goTo(index + 1);
+          scrollTo(0);
+        } else {
+          scrollTo(endY());
+        }
+      } else if (window.scrollY > 2) {
+        scrollTo(0); // kembali dari section bawah
+      } else if (index > 0) {
+        goTo(index - 1);
+      }
+    };
+
+    const block = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation(); // supaya Lenis tidak ikut menggulir
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || !e.deltaY) return;
+      const now = performance.now();
+      const delta = Math.abs(e.deltaY);
+      // Abaikan sisa dorongan trackpad dari gerakan sebelumnya
+      const fresh = now - lastWheel > 150 || delta > lastDelta * 1.5;
+      lastWheel = now;
+      lastDelta = delta;
+
+      const dir = Math.sign(e.deltaY);
+      const busy = now < busyUntil;
+      if (!busy && !captures(dir)) return;
+      block(e);
+      if (!busy && fresh) step(dir);
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+      swiped = false;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const distance = touchY - e.touches[0].clientY;
+      const dir = Math.sign(distance);
+      const busy = performance.now() < busyUntil;
+      if (!swiped && !busy && !captures(dir)) return;
+      block(e);
+      if (!swiped && !busy && Math.abs(distance) > 30) {
+        swiped = true;
+        step(dir);
+      }
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest("input, textarea, select, button, a")) return;
+      const dir = ["ArrowDown", "PageDown", " "].includes(e.key)
+        ? 1
+        : ["ArrowUp", "PageUp"].includes(e.key)
+          ? -1
+          : 0;
+      if (!dir || !captures(dir)) return;
+      block(e);
+      if (performance.now() >= busyUntil) step(dir);
+    };
+
+    const options = { passive: false, capture: true };
+    window.addEventListener("wheel", onWheel, options);
+    window.addEventListener("touchstart", onTouchStart, options);
+    window.addEventListener("touchmove", onTouchMove, options);
+    window.addEventListener("keydown", onKey, options);
+
+    return () => {
+      window.removeEventListener("wheel", onWheel, options);
+      window.removeEventListener("touchstart", onTouchStart, options);
+      window.removeEventListener("touchmove", onTouchMove, options);
+      window.removeEventListener("keydown", onKey, options);
+      gsap.killTweensOf([...slides, ...infos]);
+    };
+  }, [lenis]);
+
+  return (
+    <section ref={ref} className={className}>
+      {children}
+    </section>
+  );
 }

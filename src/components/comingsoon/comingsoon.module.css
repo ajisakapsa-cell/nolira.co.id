@@ -7,7 +7,7 @@
   gap: clamp(40px, 8vw, 72px);
   padding: 24px;
   background: #f3f4f0;
-  color: #14231d;
+  color: #535736;
 }
 
 .logo {
@@ -30,7 +30,7 @@
 }
 
 .countItem + .countItem {
-  border-left: 1px solid rgb(20 35 29 / 0.2);
+  border-left: 1px solid rgb(83 87 54 / 0.2);
 }
 
 .countValue {
@@ -44,5 +44,5 @@
 
 .countLabel {
   font-size: clamp(0.75rem, 2vw, 0.875rem);
-  color: #55655d;
+  color: #535736;
 }

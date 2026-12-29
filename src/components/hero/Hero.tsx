@@ -1,59 +1,96 @@
 import Image from "next/image";
-import style from "./hero.module.css";
+import typeA from "@/assets/images/type-a.jpg";
+import typeB from "@/assets/images/type-b.jpg";
+import typeC from "@/assets/images/type-c.jpg";
+import styles from "./hero.module.css";
 import HeroAnimation from "./HeroAnimation";
 
-import type1 from "@/assets/images/type-a.jpg";
-import type2 from "@/assets/images/type-b.jpg";
-import type3 from "@/assets/images/type-c.jpg";
+const slides = [
+  { name: "Tipe A", bed: 4, bath: 2, art: 1, image: typeA },
+  { name: "Tipe B", bed: 3, bath: 2, art: 1, image: typeB },
+  { name: "Tipe C", bed: 3, bath: 2, art: 1, image: typeC },
+];
 
-const slides = [type1, type2, type3];
+const features = [
+  {
+    title: "Managed Living",
+    desc: "Kawasan dikelola dengan baik",
+    position: styles.cardTwo,
+    tint: "M32 6l22 8v16c0 14-10 23-22 28C20 53 10 44 10 30V14z",
+    line: "M32 6l22 8v16c0 14-10 23-22 28C20 53 10 44 10 30V14zM22 31l7 7 14-14",
+  },
+  {
+    title: "Underground Cable",
+    desc: "Kabel tertata di bawah tanah",
+    position: styles.cardThree,
+    tint: "M6 28h52v30H6z",
+    line: "M6 28h52M22 28V16l10-8 10 8v12M32 28v10c0 8-8 8-14 8H6M32 38c0 8 8 8 14 8h12",
+  },
+];
+
+function Icon({ tint, line }: { tint: string; line: string }) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path className={styles.tint} d={tint} />
+      <path d={line} />
+    </svg>
+  );
+}
 
 export default function Hero() {
-    return (
-        <HeroAnimation className={style.hero}>
-            <div className={style.slider} aria-hidden="true" data-parallax>
-                {slides.map((src, i) => (
-                    <div className={style.slide} key={i} data-slide>
-                        <Image
-                            src={src}
-                            alt=""
-                            fill
-                            sizes="100vw"
-                            priority={i === 0}
-                            className={style.image}
-                        />
-                    </div>
-                ))}
-            </div>
+  return (
+    <HeroAnimation className={styles.hero}>
+      <div className={styles.copy}>
+        <h1 data-in className={styles.title}>Thoughtful Living</h1>
+        <p data-in className={styles.lead}>
+          Tempat di mana kenyamanan, kehangatan, dan ketenangan menjadi bagian dari keseharian keluarga anda.
+        </p>
+      </div>
 
-            <div className={style.overlay} />
-
-            <div className={style.content} data-content>
-                <h1 className={style.reveal} data-in>
-                    Lorem ipsum dolor sit amet
-                </h1>
-                <p className={style.reveal} data-in>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                </p>
-                <div className={`${style.cta} ${style.reveal}`} data-in>
-                    <input
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        name="whatsapp"
-                        aria-label="Nomor WhatsApp"
-                        placeholder="Lorem ipsum"
-                    />
-                    <button type="button">Lorem ipsum</button>
-                </div>
-                <div className={`${style.indicators} ${style.reveal}`} data-in aria-hidden="true">
-                    {slides.map((_, i) => (
-                        <span className={style.indicator} key={i}>
-                            <span className={style.bar} data-bar />
-                        </span>
-                    ))}
-                </div>
+      <div className={styles.visual}>
+        <div className={styles.photo} data-photo>
+          {slides.map((slide, i) => (
+            <div className={styles.slide} data-slide key={slide.name}>
+              <Image
+                src={slide.image}
+                alt={`Rumah Nolira ${slide.name}`}
+                fill
+                priority={i === 0}
+                sizes="(max-width: 768px) 100vw, 1024px"
+              />
             </div>
-        </HeroAnimation>
-    );
+          ))}
+        </div>
+
+        <ul className={styles.cards}>
+          {/* Kartu yang isinya mengikuti gambar */}
+          <li data-card className={`${styles.card} ${styles.cardOne}`}>
+            <Icon
+              tint="M8 34h48v12H8z"
+              line="M8 14v38M8 34h48v18M8 46h48M14 34v-8h14v8M32 34v-8h18v8"
+            />
+            <div className={styles.infos}>
+              {slides.map((slide) => (
+                <div className={styles.info} data-info key={slide.name}>
+                  <strong>{slide.bed} Kamar Tidur</strong>
+                  <span>{slide.bath} Kamar Mandi, {slide.art} Kamar ART</span>
+                </div>
+              ))}
+            </div>
+          </li>
+
+          {/* Kartu tetap */}
+          {features.map((feature) => (
+            <li data-card key={feature.title} className={`${styles.card} ${feature.position}`}>
+              <Icon tint={feature.tint} line={feature.line} />
+              <div>
+                <strong>{feature.title}</strong>
+                <span>{feature.desc}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </HeroAnimation>
+  );
 }

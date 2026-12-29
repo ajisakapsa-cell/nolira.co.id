@@ -16,6 +16,10 @@ body {
   font-family: var(--font-figtree), sans-serif;
 }
 
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 
 h1{
   font-size: 56px;
@@ -38,6 +42,12 @@ h3{
   line-height: 1.5;
 }
 
+h1,
+h2,
+h3 {
+  color: var(--primary);
+}
+
 p{
   line-height: 1.7;
 }
@@ -47,7 +57,7 @@ button{
   border-radius: 5px;
   border: none;
   font-family: var(--font-work-sans), sans-serif;
-  background-color: var(--primary);
+  background-color: var(--accent);
 }
 
 input {

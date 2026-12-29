@@ -43,26 +43,6 @@ export default function FooterAnimation({
                     });
                 }
 
-                // Kolom tautan muncul berurutan saat terlihat
-                const cols = root.current?.querySelector("[data-cols]");
-                if (cols) {
-                    gsap.fromTo(
-                        "[data-col]",
-                        { y: 24, opacity: 0 },
-                        {
-                            y: 0,
-                            opacity: 1,
-                            duration: 0.8,
-                            ease: "power3.out",
-                            stagger: 0.1,
-                            scrollTrigger: {
-                                trigger: cols,
-                                start: "top 90%",
-                                once: true,
-                            },
-                        }
-                    );
-                }
             });
         },
         { scope: root }
