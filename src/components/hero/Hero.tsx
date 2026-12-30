@@ -6,9 +6,9 @@ import styles from "./hero.module.css";
 import HeroAnimation from "./HeroAnimation";
 
 const slides = [
-  { name: "Tipe A", bed: 4, bath: 2, art: 1, image: typeA },
-  { name: "Tipe B", bed: 3, bath: 2, art: 1, image: typeB },
-  { name: "Tipe C", bed: 3, bath: 2, art: 1, image: typeC },
+  { name: "Tipe A", bed: 4, bath: 3, art: 1, image: typeA },
+  { name: "Tipe B", bed: 3, bath: 3, art: 1, image: typeB },
+  { name: "Tipe C", bed: 3, bath: 3, art: 1, image: typeC },
 ];
 
 const features = [
