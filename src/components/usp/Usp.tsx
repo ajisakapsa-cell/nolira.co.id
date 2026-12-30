@@ -16,7 +16,7 @@ const items = [
         title: "Managed Living",
         head: "Pengelolaan Kawasan oleh Perusahaan",
         image: foto2,
-        desc: "BNolira mempertahankan pengelolaan kawasan di bawah tanggung jawab perusahaan, termasuk setelah seluruh unit terjual.",
+        desc: "Nolira mempertahankan pengelolaan kawasan di bawah tanggung jawab perusahaan, termasuk setelah seluruh unit terjual.",
     },
     {
         title: "Organized Living",

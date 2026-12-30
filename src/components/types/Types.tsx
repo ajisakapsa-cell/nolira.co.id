@@ -8,7 +8,7 @@ import type3 from "@/assets/images/type-c.jpg";
 
 const specs = (kamar: number, tanah: number, bangunan: number) => [
     { label: "Kamar Tidur", value: kamar, suffix: " + 1" },
-    { label: "Kamar Mandi", value: 2 },
+    { label: "Kamar Mandi", value: 3, suffix: " + 1" },
     { label: "Luas Tanah", value: tanah, suffix: " m²" },
     { label: "Luas Bangunan", value: bangunan, suffix: " m²" },
 ];
